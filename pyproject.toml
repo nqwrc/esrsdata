@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "esrsdata"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "ESRS sustainability data processing pipeline"
 readme = "README.md"
 requires-python = ">=3.11"
