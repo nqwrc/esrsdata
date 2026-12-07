@@ -1,0 +1,123 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+wheels/
+*.whl
+env/
+venv/
+.tox/
+.env
+.env.*
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.uv-cache/
+.coverage
+htmlcov/
+/tmp/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local corpus. Source documents are NEVER redistributed from this repo:
+# filings.xbrl.org publishes no open licence, so the corpus stays local.
+# Anchored to the root: src/esrsdata/vocab/data/ is shipped package data.
+# Written as "ignore the contents, then re-include" rather than "/data/",
+# because git cannot re-include a file whose parent directory is excluded: the
+# negation below is silently dead if the directory itself is ignored.
+/data/*
+!/data/evaluation/
+/data/evaluation/*
+!/data/evaluation/fy2024_2025_gold_working.csv
+# The second reader's copy, re-included 2026-08-08 for the same reason as the
+# first: it is hand-labelled human judgement that no program is allowed to
+# reproduce, and leaving it out left the only copy of hours of reading in an
+# unversioned file. It starts blank, which is the point - a reader shown an
+# existing answer confirms it - so the history is what proves it was still blank
+# when the second reader opened it.
+!/data/evaluation/fy2024_2025_gold_reader_b.csv
+*.parquet
+*.zip
+*.xbri
+
+# Repo bundles generated for reading elsewhere (repomix). Derived, never a source.
+repomix-output.*
+
+# private/ is where everything that is not shared lives, gathered there on
+# 2026-08-08. Most of it is tracked - it is the project's own memory and losing
+# its history would cost more than it saves - and `scripts/export_public.py`
+# drops the whole directory, so the boundary is one prefix rather than a list of
+# files that has to be kept correct.
+#
+# The two rules below are the exception inside the exception: material that must
+# not be under version control at all.
+#
+# This file is itself published: it ships with any export of the tree. So the
+# reasons here are stated in principle and the specifics live in private/. A
+# comment naming what was excluded, and who it came from, discloses the very
+# thing the rule exists to withhold - which is what these comments used to do.
+#
+# Third-party papers. Academic preprints are normally all-rights-reserved, and
+# redistributing a complete one is a different act from quoting a table label.
+# Cite by URL or DOI; nothing here needs the file itself.
+private/*.pdf
+docs/*.pdf
+# Drafts and correspondence. They carry other people's words, which are not ours
+# to publish whatever the licence position is on anything else, and asking first
+# costs one email. Do not re-add them to get a copy under version control.
+# Matched by shape, never by name: a rule naming the file would disclose it from
+# inside the very file that ships with every export.
+private/*-draft.md
+docs/*-draft.md
+
+# The gold set template is committed too - the empty worksheet that states the
+# evaluation contract's shape. The negation must stay after the *.parquet rule.
+!tests/gold/*.csv
+
+# Committed, decided 2026-08-08: the labelled FY2024/25 worksheet, re-included
+# above. It is the one file under data/ that cannot be regenerated - a program is
+# deliberately not allowed to produce those labels - so leaving it outside
+# version control left hours of human reading with no history and one copy.
+#
+# **Committed is not published.** Its snippets are verbatim text from source
+# reports and filings.xbrl.org publishes no open licence, so the worksheet does
+# not go into a Zenodo deposit or any other release. That distinction only holds
+# while this repository stays private: git history is permanent, and pushing to a
+# public remote would publish every version of this file ever committed. Decide
+# that before adding a public remote, not after.
+#
+# Nothing else under data/ is re-included. The corpus - packages, parquet, cached
+# reports - stays local, and source documents are NEVER redistributed from here.
+
+# Environments and Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Additional Tooling
+.tox/

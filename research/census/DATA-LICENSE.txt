@@ -1,0 +1,16 @@
+Census data and accompanying census documentation
+Copyright 2026 Nicola Pandolfi
+
+Licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Suggested attribution:
+
+  Nicola Pandolfi, "No filing in the archived filings.xbrl.org CSRD window
+  reports a fact, dimension or unit in an ESRS namespace: an exhaustive
+  census of 5,087 filings", version 1.0.0, 2026-07-28.
+  https://doi.org/10.5281/zenodo.21651489
+
+The Apache License 2.0 in the repository root applies to the scanning and
+verification code. Neither licence applies to the source corporate reports.
+No source report or filing package is redistributed with this release.

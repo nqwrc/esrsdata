@@ -1,0 +1,300 @@
+{
+ "version": "2023-12-22",
+ "namespace": "https://xbrl.efrag.org/taxonomy/esrs/2023-12-22",
+ "prefix": "esrs",
+ "selection_rule": "datatype in ['dtr-types:energyItemType', 'dtr-types:ghgEmissionsItemType'], excluding abstract concepts",
+ "source_digests": {
+  "esrs_cor.xsd": "2880ae1f5d3de7b8f67c1842f32a0f1b83d5839a196b0de9dacfcdf9f0e51a73",
+  "lab_esrs-en.xml": "6a7a98bd6af955d64ed20b70fb56252104c7c74f0877ee31bce6c38d6a2e4575"
+ },
+ "concepts": {
+  "esrs:AbsoluteValueOfLocationBasedScope2GreenhouseGasEmissionsReduction": {
+   "key": "absolute_value_of_location_based_scope2_greenhouse_gas_emissions_reduction",
+   "name": "AbsoluteValueOfLocationBasedScope2GreenhouseGasEmissionsReduction",
+   "label": "Absolute value of location-based Scope 2 Greenhouse gas emissions reduction",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AbsoluteValueOfMarketBasedScope2GreenhouseGasEmissionsReduction": {
+   "key": "absolute_value_of_market_based_scope2_greenhouse_gas_emissions_reduction",
+   "name": "AbsoluteValueOfMarketBasedScope2GreenhouseGasEmissionsReduction",
+   "label": "Absolute value of market-based Scope 2 Greenhouse gas emissions reduction",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AbsoluteValueOfScope1GreenhouseGasEmissionsReduction": {
+   "key": "absolute_value_of_scope1_greenhouse_gas_emissions_reduction",
+   "name": "AbsoluteValueOfScope1GreenhouseGasEmissionsReduction",
+   "label": "Absolute value of Scope 1 Greenhouse gas emissions reduction",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AbsoluteValueOfScope3GreenhouseGasEmissionsReduction": {
+   "key": "absolute_value_of_scope3_greenhouse_gas_emissions_reduction",
+   "name": "AbsoluteValueOfScope3GreenhouseGasEmissionsReduction",
+   "label": "Absolute value of Scope 3 Greenhouse gas emissions reduction",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AbsoluteValueOfTotalGreenhouseGasEmissionsReduction": {
+   "key": "absolute_value_of_total_greenhouse_gas_emissions_reduction",
+   "name": "AbsoluteValueOfTotalGreenhouseGasEmissionsReduction",
+   "label": "Absolute value of total Greenhouse gas emissions reduction",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AchievedGHGEmissionReductions": {
+   "key": "achieved_ghg_emission_reductions",
+   "name": "AchievedGHGEmissionReductions",
+   "label": "Achieved GHG emission reductions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AmountOfCarbonCreditsOutsideValueChainPlannedToBeCancelledInFuture": {
+   "key": "amount_of_carbon_credits_outside_value_chain_planned_to_be_cancelled_in_future",
+   "name": "AmountOfCarbonCreditsOutsideValueChainPlannedToBeCancelledInFuture",
+   "label": "Amount of carbon credits outside value chain planned to be cancelled in future",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:AmountOfCarbonCreditsOutsideValueChainThatAreVerifiedAgainstRecognisedQualityStandardsAndCancelled": {
+   "key": "amount_of_carbon_credits_outside_value_chain_that_are_verified_against_recognised_quality_standards_and_cancelled",
+   "name": "AmountOfCarbonCreditsOutsideValueChainThatAreVerifiedAgainstRecognisedQualityStandardsAndCancelled",
+   "label": "Amount of carbon credits outside value chain that are verified against recognised quality standards and cancelled",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:BiogenicEmissionsOfCO2FromCombustionOrBiodegradationOfBiomassNotIncludedInScope1GHGEmissions": {
+   "key": "biogenic_emissions_of_co2_from_combustion_or_biodegradation_of_biomass_not_included_in_scope1_ghg_emissions",
+   "name": "BiogenicEmissionsOfCO2FromCombustionOrBiodegradationOfBiomassNotIncludedInScope1GHGEmissions",
+   "label": "Biogenic emissions of CO2 from combustion or bio-degradation of biomass not included in Scope 1 GHG emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:BiogenicEmissionsOfCO2FromCombustionOrBiodegradationOfBiomassNotIncludedInScope2GHGEmissions": {
+   "key": "biogenic_emissions_of_co2_from_combustion_or_biodegradation_of_biomass_not_included_in_scope2_ghg_emissions",
+   "name": "BiogenicEmissionsOfCO2FromCombustionOrBiodegradationOfBiomassNotIncludedInScope2GHGEmissions",
+   "label": "Biogenic emissions of CO2 from combustion or bio-degradation of biomass not included in Scope 2 GHG emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:BiogenicEmissionsOfCO2FromCombustionOrBiodegradationOfBiomassThatOccurInUpstreamAndDownstreamValueChainNotIncludedInScope3GHGEmissions": {
+   "key": "biogenic_emissions_of_co2_from_combustion_or_biodegradation_of_biomass_that_occur_in_upstream_and_downstream_value_chain_not_included_in_scope3_ghg_emissions",
+   "name": "BiogenicEmissionsOfCO2FromCombustionOrBiodegradationOfBiomassThatOccurInUpstreamAndDownstreamValueChainNotIncludedInScope3GHGEmissions",
+   "label": "Biogenic emissions of CO2 from combustion or bio-degradation of biomass that occur in upstream and downstream value chain not included in Scope 3 GHG emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:ConsumptionOfPurchasedOrAcquiredElectricityHeatSteamAndCoolingFromRenewableSources": {
+   "key": "consumption_of_purchased_or_acquired_electricity_heat_steam_and_cooling_from_renewable_sources",
+   "name": "ConsumptionOfPurchasedOrAcquiredElectricityHeatSteamAndCoolingFromRenewableSources",
+   "label": "Consumption of purchased or acquired electricity, heat, steam, and cooling from renewable sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:ConsumptionOfPurchasedOrAcquiredElectricityHeatSteamOrCoolingFromFossilSources": {
+   "key": "consumption_of_purchased_or_acquired_electricity_heat_steam_or_cooling_from_fossil_sources",
+   "name": "ConsumptionOfPurchasedOrAcquiredElectricityHeatSteamOrCoolingFromFossilSources",
+   "label": "Consumption of purchased or acquired electricity, heat, steam, or cooling from fossil sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:ConsumptionOfSelfgeneratedNonfuelRenewableEnergy": {
+   "key": "consumption_of_selfgenerated_nonfuel_renewable_energy",
+   "name": "ConsumptionOfSelfgeneratedNonfuelRenewableEnergy",
+   "label": "Consumption of self-generated non-fuel renewable energy",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:EnergyConsumptionFromFossilSources": {
+   "key": "energy_fossil",
+   "name": "EnergyConsumptionFromFossilSources",
+   "label": "Energy consumption from fossil sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:EnergyConsumptionFromNuclearSources": {
+   "key": "energy_nuclear",
+   "name": "EnergyConsumptionFromNuclearSources",
+   "label": "Energy consumption from nuclear sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:EnergyConsumptionFromRenewableSources": {
+   "key": "energy_renewable",
+   "name": "EnergyConsumptionFromRenewableSources",
+   "label": "Energy consumption from renewable sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:EnergyConsumptionRelatedToOwnOperations": {
+   "key": "energy_total",
+   "name": "EnergyConsumptionRelatedToOwnOperations",
+   "label": "Energy consumption related to own operations",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:ExpectedGHGEmissionReductions": {
+   "key": "expected_ghg_emission_reductions",
+   "name": "ExpectedGHGEmissionReductions",
+   "label": "Expected GHG emission reductions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:FuelConsumptionFromCoalAndCoalProducts": {
+   "key": "fuel_consumption_from_coal_and_coal_products",
+   "name": "FuelConsumptionFromCoalAndCoalProducts",
+   "label": "Fuel consumption from coal and coal products",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:FuelConsumptionFromCrudeOilAndPetroleumProducts": {
+   "key": "fuel_consumption_from_crude_oil_and_petroleum_products",
+   "name": "FuelConsumptionFromCrudeOilAndPetroleumProducts",
+   "label": "Fuel consumption from crude oil and petroleum products",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:FuelConsumptionFromNaturalGas": {
+   "key": "fuel_consumption_from_natural_gas",
+   "name": "FuelConsumptionFromNaturalGas",
+   "label": "Fuel consumption from natural gas",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:FuelConsumptionFromOtherFossilSources": {
+   "key": "fuel_consumption_from_other_fossil_sources",
+   "name": "FuelConsumptionFromOtherFossilSources",
+   "label": "Fuel consumption from other fossil sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:FuelConsumptionFromRenewableSources": {
+   "key": "fuel_consumption_from_renewable_sources",
+   "name": "FuelConsumptionFromRenewableSources",
+   "label": "Fuel consumption from renewable sources",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:GHGEmissionsAssociatedWithRemovalActivity": {
+   "key": "ghg_emissions_associated_with_removal_activity",
+   "name": "GHGEmissionsAssociatedWithRemovalActivity",
+   "label": "GHG emissions associated with removal activity",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:GHGRemovalsAndStorage": {
+   "key": "ghg_removals_and_storage",
+   "name": "GHGRemovalsAndStorage",
+   "label": "GHG removals and storage",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:GrossGreenhouseGasEmissions": {
+   "key": "ghg_total",
+   "name": "GrossGreenhouseGasEmissions",
+   "label": "Gross greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:GrossLocationBasedScope2GreenhouseGasEmissions": {
+   "key": "scope2_location",
+   "name": "GrossLocationBasedScope2GreenhouseGasEmissions",
+   "label": "Gross location-based Scope 2 greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:GrossMarketBasedScope2GreenhouseGasEmissions": {
+   "key": "scope2_market",
+   "name": "GrossMarketBasedScope2GreenhouseGasEmissions",
+   "label": "Gross market-based Scope 2 greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:GrossScope1GreenhouseGasEmissions": {
+   "key": "scope1",
+   "name": "GrossScope1GreenhouseGasEmissions",
+   "label": "Gross Scope 1 greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:GrossScope3GreenhouseGasEmissions": {
+   "key": "scope3",
+   "name": "GrossScope3GreenhouseGasEmissions",
+   "label": "Gross Scope 3 greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:LocationBasedGreenhouseGasEmissions": {
+   "key": "location_based_greenhouse_gas_emissions",
+   "name": "LocationBasedGreenhouseGasEmissions",
+   "label": "Location-based greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:MarketBasedGreenhouseGasEmissions": {
+   "key": "market_based_greenhouse_gas_emissions",
+   "name": "MarketBasedGreenhouseGasEmissions",
+   "label": "Market-based greenhouse gas emissions",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  },
+  "esrs:NonrenewableEnergyProduction": {
+   "key": "nonrenewable_energy_production",
+   "name": "NonrenewableEnergyProduction",
+   "label": "Non-renewable energy production",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:RenewableEnergyProduction": {
+   "key": "renewable_energy_production",
+   "name": "RenewableEnergyProduction",
+   "label": "Renewable energy production",
+   "data_type": "dtr-types:energyItemType",
+   "period_type": "duration",
+   "unit_family": "energy"
+  },
+  "esrs:Reversals": {
+   "key": "reversals",
+   "name": "Reversals",
+   "label": "Reversals",
+   "data_type": "dtr-types:ghgEmissionsItemType",
+   "period_type": "duration",
+   "unit_family": "ghg_emissions"
+  }
+ }
+}

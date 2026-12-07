@@ -1,0 +1,30 @@
+# Continuous integration for esrsdata.
+# Actions minutes estimate: ~20 runs/month x 1 billed min (last hosted run 39 s, rounded up
+# per job) on ubuntu-latest (1x) = ~20 min/month against the 2,000 min/month shared budget;
+# hosted runs of a public repo bill 0. Meter:
+# gh api users/nqwrc/settings/billing/usage (needs the gh "user" scope).
+# pull_request runs fork code with a read-only token and no secrets: keep it that way.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --group dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -m "not network"

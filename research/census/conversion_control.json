@@ -1,0 +1,37 @@
+{
+  "observed_at_utc": "2026-07-28T14:49:54.721755+00:00",
+  "operator_about_url": "https://filings.xbrl.org/docs/about",
+  "operator_statement": "xBRL-JSON outputs are provided by the Arelle XBRL processor",
+  "local_arelle": {
+    "result": "fires",
+    "arelle_version": "2.43.0",
+    "fixture": "fixtures\\unknown-taxonomy-control.xbrl",
+    "custom_namespace": "https://example.invalid/taxonomy/esrs-unknown-control/2026",
+    "namespace_survives": true,
+    "concept": "ctrl:SyntheticMetric",
+    "concept_survives": true,
+    "fact_count": 1
+  },
+  "live_service": {
+    "result": "fires",
+    "filing_id": "filings.xbrl.org:24972",
+    "package_url": "https://filings.xbrl.org/8156001A772766DCAA71/2026-01-31/ESEF/IT/0/8156001A772766DCAA71-2026-01-31.zip",
+    "package_sha256": "16577e043961ca362d6ff5ac33ddc642d29b5b2ec947369ff2c0f690778c7455",
+    "package_bytes": 68182496,
+    "package_fetch": "cache_verified",
+    "report_member": "ovsspa-2026-01-31-it/reports/ovsspa-2026-01-31-it.xhtml",
+    "report_bytes": 100532279,
+    "source_prefix": "ovsspa",
+    "custom_namespace": "http://www.ovs.it/20260131",
+    "namespace_in_source": true,
+    "extension_fact_count": 23,
+    "json_url": "https://filings.xbrl.org/8156001A772766DCAA71/2026-01-31/ESEF/IT/0/ovsspa-2026-01-31-it.json",
+    "json_http_status": 206,
+    "json_prefix_bytes": 1048576,
+    "namespace_in_json": true,
+    "json_prefix_for_namespace": "ovsspa",
+    "taxonomy": [
+      "http://www.ovs.it/20260131/ovsspa-2026-01-31.xsd"
+    ]
+  }
+}

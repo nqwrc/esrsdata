@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal test-only declaration of xbrli:item. It keeps the converter control
+  offline and self-contained; it is not a replacement for the XBRL 2.1 schema.
+-->
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://www.xbrl.org/2003/instance"
+    elementFormDefault="qualified">
+  <xs:element name="item" abstract="true"/>
+</xs:schema>

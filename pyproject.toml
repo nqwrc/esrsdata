@@ -1,0 +1,164 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "esrsdata"
+version = "0.1.0.dev0"
+description = "ESRS sustainability data processing pipeline"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Nicola Pandolfi" }]
+keywords = [
+    "annotation",
+    "corpus",
+    "csrd",
+    "esef",
+    "esrs",
+    "ghg-emissions",
+    "open-data",
+    "pipeline",
+    "sustainability",
+    "taxonomy",
+    "xbrl",
+]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    # httpx: Network client for fetching the filings registry and corporate reports.
+    # Chosen over requests for modern API and robust timeout handling.
+    # Pinned to >=0.27 for reliable HTTP/2 and modern proxy support.
+    "httpx>=0.27",
+    # lxml: Fast, robust XML/XHTML parser for the ESEF corpus.
+    # Chosen over standard library xml/html.parser for performance and full XPath support.
+    # Pinned to >=5.2 for security fixes and stable wheels on current Python versions.
+    "lxml>=5.2",
+    # pandas: Core data structure for tabular extraction and taxonomy datasets.
+    # Chosen over pure Python dicts/lists for analytical operations and PyArrow integration.
+    # Pinned to >=2.2 to leverage modern PyArrow-backed string types.
+    "pandas>=2.2",
+    # pyarrow: Parquet file I/O and modern memory backend for pandas.
+    # Chosen over fastparquet for better pandas integration and performance.
+    # Pinned to >=16 for comprehensive nested type support and security fixes.
+    "pyarrow>=16",
+]
+
+[project.urls]
+Repository = "https://github.com/nqwrc/esrsdata"
+
+[project.optional-dependencies]
+# Arelle only becomes useful once tagged filings exist, which is why it is not a
+# hard dependency of a library that today reads narrative documents.
+xbrl = ["arelle-release>=2.43"]
+
+[project.scripts]
+esrsdata = "esrsdata.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "pandas-stubs",
+    "lxml-stubs",
+    "hypothesis>=6.167.1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/esrsdata"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py311"
+# research/ holds the exact code that produced published results, archived as
+# provenance rather than maintained as source. Reformatting it would break the
+# claim that the census data came from the code sitting next to it.
+#
+# *.md is excluded because ruff formats the Python inside fenced code blocks, and
+# the snippets in docs/ and private/ are illustrations rather than source. Some
+# are deliberately malformed - docs/testing-strategy.md shows `def test_parser():`
+# without annotations precisely to contrast it with the annotated version above
+# it - and a formatter that "fixes" them deletes the point the prose is making.
+extend-exclude = ["research", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "PTH", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Test fixtures are copied verbatim from the registry and include Cyrillic
+# entity names on purpose: handling non-Latin names is the behaviour under test,
+# so the "ambiguous character" rule has nothing useful to say about them.
+"tests/**" = ["RUF001"]
+# These modules match the exotic Unicode that real reports contain - non-breaking
+# and narrow spaces used as thousands separators, typographic hyphens in
+# datapoint references. The "ambiguous character" rule flags exactly the
+# characters the code exists to handle.
+"src/esrsdata/documents/xhtml.py" = ["RUF001"]
+"src/esrsdata/documents/segment.py" = ["RUF001"]
+"scripts/**" = ["RUF001"]
+# Typographic dashes and minus signs are what reports actually print in period
+# ranges and negative figures; matching them is the point of this module. The
+# row-shape regexes that classify_row uses live in tables.py, next to TableRow
+# (see its module docstring). headers.py's own multilingual header-word
+# vocabulary uses accented letters, not the dash/minus confusables RUF001
+# flags, and passes clean without an exemption - checked directly with
+# `ruff check --select RUF001 --isolated src/esrsdata/extract/headers.py`.
+"src/esrsdata/extract/tables.py" = ["RUF001"]
+"src/esrsdata/extract/rules.py" = ["RUF001"]
+"src/esrsdata/normalise/numbers.py" = ["RUF001"]
+"src/esrsdata/normalise/units.py" = ["RUF001"]
+
+[tool.mypy]
+# python_version is deliberately unpinned: the numpy stubs shipped with the
+# current pins use `type` statements that cannot be parsed under 3.11, so type
+# checking runs on the interpreter in use. Runtime support still starts at 3.11.
+strict = true
+warn_unreachable = true
+files = ["src", "tests", "scripts"]
+exclude = ["^research/"]
+
+[[tool.mypy.overrides]]
+module = ["pyarrow.*"]
+ignore_missing_imports = true
+
+# Analysis scripts are still type-checked, but not under strict mode. They are
+# dataframe-shaped code where pandas-stubs overloads force casts that add noise
+# without catching anything; the library in src/ is the typed contract.
+[[tool.mypy.overrides]]
+module = [
+    "profile_index",
+    "select_sample",
+    "build_vocab",
+    "locate_sections",
+    "estimate_population",
+    "verify_census",
+    "scripts.profile_index",
+    "scripts.select_sample",
+    "scripts.build_vocab",
+    "scripts.locate_sections",
+    "scripts.estimate_population",
+    "scripts.verify_census",
+]
+disallow_any_expr = false
+disallow_any_explicit = false
+warn_return_any = false
+disable_error_code = ["assignment", "attr-defined", "arg-type", "call-overload"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q --strict-markers -m 'not network'"
+markers = [
+    "network: test performs live HTTP requests against a third-party API",
+]

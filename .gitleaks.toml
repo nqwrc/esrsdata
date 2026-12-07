@@ -1,0 +1,10 @@
+# gitleaks configuration: the default rules plus one allowlist.
+# The generic-api-key rule reads `"key": "scope2_market"` and
+# `concept_key="scope2_market"` (a concept key of the ESRS vocabulary and the
+# tests that use it) as a credential. It is a fixed label, not a secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "ESRS concept key matched as a generic API key"
+regexes = ['''^scope2_market$''']

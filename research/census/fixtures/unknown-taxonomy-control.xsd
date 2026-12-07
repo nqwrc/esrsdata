@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:xbrli="http://www.xbrl.org/2003/instance"
+    xmlns:ctrl="https://example.invalid/taxonomy/esrs-unknown-control/2026"
+    targetNamespace="https://example.invalid/taxonomy/esrs-unknown-control/2026"
+    elementFormDefault="qualified">
+  <xs:import
+      namespace="http://www.xbrl.org/2003/instance"
+      schemaLocation="xbrl-instance-control.xsd"/>
+  <xs:element
+      name="SyntheticMetric"
+      id="ctrl_SyntheticMetric"
+      type="xs:decimal"
+      substitutionGroup="xbrli:item"
+      xbrli:periodType="duration"/>
+</xs:schema>
