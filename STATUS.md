@@ -1,8 +1,8 @@
 # status
 
-state: paused
+state: archived
 remote: github-public
-updated: 2026-12-07
+updated: 2026-12-08
 stale-after-days: 90
 
 ## focus
