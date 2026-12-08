@@ -56,11 +56,12 @@ built.
 are the canonical keys regardless of how a value was obtained. When tagged filings finally
 exist, an XBRL backend fills the same schema and downstream code keeps working. The QNames
 live in versioned JSON data files, never in code, because EFRAG ships a new taxonomy by
-December 2026 and the simplified ESRS cuts over 70% of datapoints. (Checked 2026-09-03: EFRAG's
-explanatory note of 2026-08-28 puts the 2026 Draft XBRL Taxonomy into public consultation before
-handover to ESMA and the Commission in November 2026, with fatal-flaw comments on the draft
-datapoint list due 2026-10-23, and states that the 2024 taxonomy "never went into force". None
-of this touches the Article 29d suspension.)
+December 2026 and the simplified ESRS cuts over 70% of datapoints. (Checked 2026-12-08: EFRAG
+released the Draft XBRL Taxonomy for the revised ESRS on 2026-09-17; its public consultation
+closed on 2026-11-11, and EFRAG intends to submit the final taxonomy to ESMA and the Commission
+"by the end of 2026". The same release states that "digital tagging of ESRS disclosures is not
+yet mandatory", and EFRAG's explanatory note of 2026-08-28 states that the 2024 taxonomy "never
+went into force". None of this touches the Article 29d suspension.)
 
 **Provenance is the product, not a feature.** With XBRL a number authenticates itself. With
 narrative extraction, provenance is the only thing that makes an output defensible when it is
